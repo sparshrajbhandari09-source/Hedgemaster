@@ -143,11 +143,10 @@ body{background:var(--bg);color:var(--light);font-family:var(--sans);font-size:1
   --gold2:#F2D08A;--up:#B5DDB0;--dn:#F3B8A6;--fog:#C5D2C6;--mist:#C5D2C6;--light:#fff;--line:rgba(255,255,255,.18);--line2:rgba(255,255,255,.35);
   display:flex;align-items:center;justify-content:space-between;padding:0 20px;
 }
-.logo{font-family:var(--serif);font-size:18px;color:var(--gold2)}
-.logo em{font-style:normal;color:var(--onPine)}
+.logo{font-family:var(--serif);font-size:18px;color:#fff}
 .header-kpis{display:flex}
 .hk{padding:0 14px;border-left:1px solid var(--line);text-align:right}
-.hk-l{font-size:12px;color:var(--fog)}
+.hk{color:#fff}.hk-l{font-size:12px}
 .hk-v{font-size:17px;font-weight:600;line-height:1.2}
 
 /* ═══ SHARED ═══ */
@@ -217,18 +216,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .card-b{padding:16px}
 .cwrap{position:relative;width:100%}
 .tile{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.tile-l,.sp-l{font-size:12.5px;color:var(--mist);margin-bottom:3px}
+.tile-l{font-size:12.5px;color:var(--mist);margin-bottom:3px}
 .tile-v{font-family:var(--mono);font-size:20px;font-weight:500;color:var(--white)}
 .tile-c{font-size:12.5px;margin-top:2px}
 .tile-v.up{color:var(--gold2)}
 .tile-c.up{color:var(--up)}.tile-c.dn{color:var(--dn)}
 
 /* ═══ MARKET ═══ */
-.sp-bar{display:flex;flex-wrap:wrap;gap:6px 34px;padding:0 4px;width:fit-content}
-.sp-cell{display:flex;align-items:baseline;gap:9px}
-.sp-l{color:var(--mist)}
-.sp-v{font-size:17px;font-weight:600;color:var(--white)}
-.sp-c{font-size:13px}
 .filter-row{display:flex;gap:8px}
 .filter-row select{background:var(--bg3);border:1px solid var(--line2);color:var(--sky);font-family:var(--sans);font-size:12px;padding:5px 8px;border-radius:6px;cursor:pointer}
 #mfeed-table{width:100%;border-collapse:collapse}
@@ -248,12 +242,15 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .btn-b,.btn-s{box-shadow:0 1px 3px rgba(40,40,30,.28)}
 .btn-s{background:#D0312A;color:#fff}
 .btn-sh{background:var(--goldDim);color:var(--gold2);border-color:rgba(148,102,26,.3)}
-.hmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:5px}
-.hcell{padding:9px 6px;border-radius:6px;text-align:center;cursor:pointer;transition:filter .15s}
+.hmap-top{display:flex;align-items:center;gap:10px;width:100%;padding:13px 16px;border:none;border-radius:18px;background:none;color:var(--white);text-align:left;cursor:pointer}
+.hmap-top .card-s{margin-left:auto}.hmap-top svg{width:20px;height:20px;fill:none;stroke:var(--mist);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.hmap-top[aria-expanded=true] svg{transform:rotate(180deg)}#hmap-box{padding:0 14px 14px}
+.hmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.hcell{padding:11px 8px;border-radius:6px;text-align:center;cursor:pointer;transition:filter .15s}
 .hcell:hover{filter:brightness(.93)}
-.hc-s{font-size:12px;font-weight:600;color:var(--white)}
+.hc-n{overflow:hidden;font-size:12.5px;white-space:nowrap;text-overflow:ellipsis;color:var(--light)}.hc-s{font-size:14px;font-weight:600;color:var(--white)}
 .hc-v{font-size:12.5px;color:var(--light)}
-.hcell.deep .hc-s,.hcell.deep .hc-v{color:#fff}
+.hcell.deep div{color:#fff}
 .hmap-foot{margin-top:10px;text-align:center;font-size:12px;color:var(--mist)}
 
 /* ═══ MY FUND ═══ */
@@ -588,6 +585,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
 /* ═══ SMALL SCREENS ═══ */
 @media(max-width:860px){
   .gear span{display:none}.gear{padding:4px 8px!important}.gear svg{width:18px;height:18px}.top-btns{gap:6px}
+  .hc-n{display:none}
   .m-top{flex-direction:column;align-items:stretch;gap:10px}.track{flex:none}
   .topbar{padding:0 12px;gap:6px}.restart{padding:5px 7px;font-size:12.5px}
   .hk{padding:0 8px}.hk-v{font-size:14px}.hk-l{font-size:12.5px}
@@ -778,10 +776,10 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
 <!-- ══════════════════ APP ══════════════════ -->
 <div class="app" id="app">
   <header class="topbar">
-    <div class="logo">Hedge<em>Master</em></div>
+    <div class="logo">HedgeMaster</div>
     <div class="header-kpis">
       <div class="hk"><div class="hk-l">Level</div><div class="hk-v" id="h-level">1</div></div>
-      <div class="hk"><div class="hk-l">Fund Value</div><div class="hk-v" id="h-nav" style="color:var(--gold2)">$1,000,000</div></div>
+      <div class="hk"><div class="hk-l">Fund Value</div><div class="hk-v" id="h-nav">$1,000,000</div></div>
       <div class="hk"><div class="hk-l">Cash</div><div class="hk-v" id="h-cash">$1,000,000</div></div>
     </div>
     <div class="top-btns">
@@ -801,9 +799,6 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
     <!-- MARKET -->
     <div class="page on" id="tab-market">
       <div class="m-top mb11">
-      <div class="sp-bar">
-        <div class="sp-cell"><span class="sp-l">Market mood</span><span class="sp-v" id="mood-v" style="color:var(--up)">Greedy</span><span class="sp-c nu" id="mood-s">68 / 100</span></div>
-      </div>
       <button class="track" id="track" onclick="goTab('objectives',navTab('objectives'))"></button>
       </div>
 
@@ -812,8 +807,8 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
 
       <!-- HEAT MAP -->
       <div class="card mb11">
-        <div class="card-h"><div class="card-t">Heat Map</div><div class="card-s">Green is up, red is down</div></div>
-        <div class="card-b" style="padding:11px">
+        <button class="hmap-top" id="hmap-top" aria-expanded="false" aria-controls="hmap-box" onclick="toggleHmap()"><span class="card-t">Heat Map</span><span class="card-s" id="hmap-s">Show</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="card-b" id="hmap-box" hidden>
           <div class="hmap" id="hmap"></div>
           <div class="hmap-foot">Click to buy</div>
         </div>
@@ -853,7 +848,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
     <div class="page" id="tab-portfolio">
       <div class="fund-h"><h2 id="fund-t">Your fund</h2><button id="fund-edit" onclick="openNaming()"></button></div>
       <div class="g6 mb11">
-        <div class="tile"><div class="tile-l">Fund Value</div><div class="tile-v up" id="p-nav">$1,000,000</div><div class="tile-c nu" id="p-chg">No profit yet</div></div>
+        <div class="tile"><div class="tile-l">Fund Value</div><div class="tile-v" id="p-nav">$1,000,000</div><div class="tile-c nu" id="p-chg">No profit yet</div></div>
         <div class="tile"><div class="tile-l">Cash</div><div class="tile-v" id="p-cash">$1,000,000</div><div class="tile-c nu" id="p-cash-c">Available</div></div>
         <div class="tile"><div class="tile-l">Invested</div><div class="tile-v" id="p-inv">$0</div><div class="tile-c nu" id="p-pc">0 stocks</div></div>
         <div class="tile"><div class="tile-l">Businesses</div><div class="tile-v" id="p-firms">$0</div><div class="tile-c nu" id="p-firms-c">None owned</div></div>
@@ -1371,7 +1366,7 @@ function steadyRevenue(firmId){
   return Math.round(basicRev(f)*mult*(has('power')&&firmId!=='power'?1.1:1)*(1+firmBonus(firmId)/100));
 }
 const G={
-  cash:START,positions:{},trades:[],
+  cash:START,tilt:.68,positions:{},trades:[],
   wins:0,losses:0,maxNAV:START,worstDrop:0,level:1,champion:false,score:750,
   totalPnl:0,totalFirmRev:0,ownedFirms:{},firmUpgrades:{},firmBooks:{},assets:{},paused:true, // paused until the tour ends
   perfH:Array(30).fill(100),spH:Array(30).fill(100),hfH:Array(30).fill(100),
@@ -1980,7 +1975,7 @@ const OBJS=[
 
 // Achievements already show a notification, so Marcus only speaks when there is something new to learn
 const MARCUS_TIPS={
-  firstBuy:"Good start. Keep an eye on the <b>market mood</b> at the top: above 50, prices lean upward. The heat map shows which companies are moving most.",
+  firstBuy:"Good start. <b>Today</b> shows how far each price has moved. Open the <b>Heat Map</b> for a quick look at 12 of the biggest companies.",
   firstSell:"You closed a position — that's how gains get locked in. Check your Win Rate in My Fund to see how you're doing.",
   t25:"25 trades! You're no amateur anymore. Check your allocation in My Fund to make sure one bad day can't hurt you.",
 };
@@ -2796,7 +2791,7 @@ const NEWS_OPEN=5,NEWS_MOVE=6,EVENT_TIME=15,WARN_TIME=5,NEWS_MISS=.6;
 const EVENTS={
   crash:{ico:'📉',cls:'bad',name:'Market crash',title:'Prices are falling fast',sub:'Sell, short, or buy cheap before the bounce.',warn:'a market crash',drift:-.012},
   boom:{ico:'🚀',cls:'good',name:'Market boom',title:'Prices are climbing everywhere',sub:'Buy in while it lasts.',warn:'a market boom',drift:.008},
-  wild:{ico:'🎢',cls:'live',name:'Wild day',title:'{x} stocks are going wild',sub:'Half are soaring and half are sinking. Find them on the heat map.',warn:'a wild day for {x} stocks',drift:0},
+  wild:{ico:'🎢',cls:'live',name:'Wild day',title:'{x} stocks are going wild',sub:'Half are soaring and half are sinking. Find them in the Market Feed.',warn:'a wild day for {x} stocks',drift:0},
   bounce:{ico:'🌤️',cls:'good',name:'The bounce',title:'Prices are recovering',sub:'The worst is over.',drift:.007},
 };
 const WILD_SECTORS=['Technology','Healthcare','Finance','Consumer'],WILD_MOVE=.015;
@@ -3033,7 +3028,7 @@ function tradePerk(pnl){
 // MARKET ENGINE
 // ══════════════════════════════════════════
 // Moves are much bigger than in real life. A stock picks a direction and holds it for one to two minutes.
-// The market mood tilts the odds, and a price that has run far from its usual level tends to turn back.
+// Prices lean upward a little more than down (G.tilt, which drops in a crash), and a price that has run far from its usual level tends to turn back.
 // The first level is quick, and each one after it takes longer than the last.
 // growth: how much the whole market rises per update. swing: the size of trends, news and events.
 const PACE=[
@@ -3041,19 +3036,18 @@ const PACE=[
   {growth:.001,swing:.62},{growth:.001,swing:.6},{growth:.0018,swing:.6},{growth:.002,swing:.7},
 ];
 const pace=()=>PACE[G.level-1];
-function newTrend(s,mood){
-  const up=Math.random()<.5+(mood-.5)*.5-Math.log(s.p/(s.mid=s.mid||s.p))*.6;
+function newTrend(s){
+  const up=Math.random()<.5+(G.tilt-.5)*.5-Math.log(s.p/(s.mid=s.mid||s.p))*.6;
   s.trend=(up?1:-1)*(.002+Math.random()*.006);
   s.left=15+Math.floor(Math.random()*16);
 }
 function tick(){
   if(G.paused)return;
-  const mood=parseFloat(document.getElementById('mood-s').textContent)/100||.65;
   const {growth,swing}=pace();
   tickNews();tickDecisions();
   // Update prices — stable order, only values change
   mkt.forEach(s=>{
-    if(!(s.left>0))newTrend(s,mood);
+    if(!(s.left>0))newTrend(s);
     s.left--;const extra=newsMove(s);
     s.p=Math.max(s.p*(1+(s.trend+extra)*swing+growth+(Math.random()-.5)*.008),.5);
     s.mid*=1+growth;
@@ -3061,7 +3055,7 @@ function tick(){
     s.chg=+((s.p-s.base)/s.base*100).toFixed(2);
     s.hist.shift();s.hist.push(s.p);
   });
-  tickMood();moveRivals();
+  moveTilt();moveRivals();
   const nav=getNAV();
   G.perfH.shift();G.perfH.push(nav/START*100);
   G.spH.shift();G.spH.push((G.spH[G.spH.length-1]||100)*(1+(Math.random()-.46)*.1/100+eventDrift()*pace().swing*.5));
@@ -3082,16 +3076,9 @@ function tick(){
   if(G.news&&G.news.phase==='open'&&!G._newsV&&onMarket()&&!pending&&!G.paused)openLesson('news'); // Marcus explains the first headline
 }
 
-function tickMood(){
-  const cur=parseFloat(document.getElementById('mood-s').textContent)||68,e=G.event&&G.event.phase==='on'?G.event.type:'';
-  const moodPush=e==='crash'?-2:e==='bounce'?2:0; // fear in a crash fades in the bounce
-  const nv=Math.max(5,Math.min(95,cur+(Math.random()-.48)*2.5+moodPush));
-  const lbl=nv<30?'Fearful':nv<50?'Cautious':nv<72?'Greedy':'Euphoric';
-  const col=nv<40?'var(--dn)':nv<60?'var(--gold)':'var(--up)';
-  document.getElementById('mood-v').textContent=lbl;
-  document.getElementById('mood-v').style.color=col;
-  document.getElementById('mood-s').textContent=Math.round(nv)+' / 100';
-
+function moveTilt(){
+  const e=G.event&&G.event.phase==='on'?G.event.type:'',push=e==='crash'?-.02:e==='bounce'?.02:0;
+  G.tilt=Math.max(.05,Math.min(.95,G.tilt+(Math.random()-.48)*.025+push));
 }
 // Profit or loss on n shares: a long gains when the price rises, a short gains when it falls
 function posPnl(pos,price,n=pos.shares){return(pos.short?pos.avg-price:price-pos.avg)*n;}
@@ -3169,11 +3156,21 @@ function buildFeedRows(){
 }
 function applyFilter(){buildFeedRows();}
 
+// Twelve well-known companies from every sector. It stays closed until the player opens it.
+const HMAP=['AAPL','MSFT','NVDA','GOOGL','AMZN','META','TSLA','WMT','JPM','LLY','XOM','BA'];
+function toggleHmap(){
+  const box=document.getElementById('hmap-box');
+  box.hidden=!box.hidden;
+  document.getElementById('hmap-top').setAttribute('aria-expanded',!box.hidden);
+  document.getElementById('hmap-s').textContent=box.hidden?'Show':'Green is up, red is down';
+  renderHmap();
+}
 function renderHmap(){
-  document.getElementById('hmap').innerHTML=mkt.slice(0,50).map(s=>{
+  if(document.getElementById('hmap-box').hidden)return;
+  document.getElementById('hmap').innerHTML=HMAP.map(y=>mkt.find(s=>s.s===y)).map(s=>{
     const i=Math.min(Math.abs(s.chg)/15,1),to=s.chg>=0?[70,126,86]:[178,84,62];
     const bg='rgb('+(isDark()?[66,64,55]:[233,231,218]).map((c,k)=>Math.round(c+(to[k]-c)*(.12+i*.88))).join()+')';
-    return`<div class="hcell${i>.72?' deep':''}" style="background:${bg}" onclick="openTrade('${s.s}','buy')" title="${s.n}"><div class="hc-s">${s.s}</div><div class="hc-v">${s.chg>=0?'+':''}${s.chg}%</div></div>`;
+    return`<div class="hcell${i>.72?' deep':''}" style="background:${bg}" onclick="openTrade('${s.s}','buy')" title="${s.n}"><div class="hc-s">${s.s}</div><div class="hc-n">${s.n}</div><div class="hc-v">${s.chg>=0?'+':''}${s.chg}%</div></div>`;
   }).join('');
 }
 
@@ -3677,28 +3674,25 @@ document.getElementById('modal-bg').addEventListener('click',function(e){if(e.ta
 // SAVED GAME — kept in this browser, so a refresh carries on where you left off
 // ══════════════════════════════════════════
 const SAVE_KEY='hedgemaster-save',SAVE_VERSION=2; // 2: games start from $1M
-const SAVE_FIELDS=['cash','positions','trades','wins','losses','maxNAV','worstDrop','level','champion','totalPnl','totalFirmRev','ownedFirms','firmUpgrades','firmBooks','assets','perfH','spH','hfH','_lbV','_portV','_firmV','_colV','_achV','_boardV','rivals','bestRank','_tut_buy','_tut_short','news','newsIn','event','eventIn','_newsV','_eventV','newsWins','rumorWins','crashWins','objCash','articles','_pressV','claims','soldUp','fundName','_sizeV','_invV','_nameV','decision','decideIn','decNext','decSeen','decided','riskWins','outcomes','tip'];
-const SAVE_TEXTS=['mood-v','mood-s'];
+const SAVE_FIELDS=['cash','positions','trades','wins','losses','maxNAV','worstDrop','level','champion','totalPnl','totalFirmRev','ownedFirms','firmUpgrades','firmBooks','assets','perfH','spH','hfH','_lbV','_portV','_firmV','_colV','_achV','_boardV','rivals','bestRank','_tut_buy','_tut_short','news','newsIn','event','eventIn','_newsV','_eventV','newsWins','rumorWins','crashWins','objCash','articles','_pressV','claims','soldUp','fundName','_sizeV','_invV','tilt','_nameV','decision','decideIn','decNext','decSeen','decided','riskWins','outcomes','tip'];
 let restarting=false;
 function saveGame(){
   if(testing)return; // TEST LEVELS
   if(G.paused||restarting)return; // nothing to save until the tour is over
-  const d={v:SAVE_VERSION,g:{},obj:[...G.objDone],mkt:mkt.map(({s,p,base,chg,hist,trend,left,mid})=>({s,p,base,chg,hist,trend,left,mid})),text:{}};
+  const d={v:SAVE_VERSION,g:{},obj:[...G.objDone],mkt:mkt.map(({s,p,base,chg,hist,trend,left,mid})=>({s,p,base,chg,hist,trend,left,mid})),text:{}}; // text is empty now, but older copies of the game won't load a save without it
   SAVE_FIELDS.forEach(k=>d.g[k]=G[k]);
-  SAVE_TEXTS.forEach(id=>{const e=document.getElementById(id);d.text[id]=[e.textContent,e.className,e.style.cssText];});
   try{localStorage.setItem(SAVE_KEY,JSON.stringify(d));}
   catch(e){document.getElementById('save-note').textContent="Your progress can't be saved in this browser.";}
 }
 function loadGame(){
   let d;
   try{d=JSON.parse(localStorage.getItem(SAVE_KEY));}catch(e){return false;}
-  if(!d||d.v!==SAVE_VERSION||!d.g||!d.mkt||!d.text)return false;
+  if(!d||d.v!==SAVE_VERSION||!d.g||!d.mkt)return false;
   SAVE_FIELDS.forEach(k=>{if(d.g[k]!==undefined)G[k]=d.g[k];});
   if(G.champion&&!G.rivals)G.champion=false; // won before the later levels or the leaderboard existed, so the game goes on
   if(G.rivals)G.rivals.forEach(f=>{if(!f.v2){f.cap*=.65;f.v2=true;}}); // the last level now grows more slowly, for rivals too
   G.objDone=new Set(d.obj);
   d.mkt.forEach(m=>{const sk=mkt.find(x=>x.s===m.s);if(sk)Object.assign(sk,m);});
-  SAVE_TEXTS.forEach(id=>{const e=document.getElementById(id),t=d.text[id];if(t){e.textContent=t[0];e.className=t[1];e.style.cssText=t[2];}});
   return true;
 }
 // First press asks, second press erases the save and starts from the beginning
