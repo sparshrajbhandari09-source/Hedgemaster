@@ -620,7 +620,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
   #restart:not(.sure){font-size:0;padding:4px 8px}#restart:not(.sure)::before{content:'↺';font-size:18px;line-height:1.1}
   .topbar:has(.sure) .logo{display:none}
 }
-@media(max-width:480px){.topbar{grid-template-columns:auto auto auto;justify-content:space-between}}
+@media(max-width:480px){.card-h:has(.filter-row){flex-wrap:wrap}.filter-row{width:100%}.filter-row select{flex:1;min-width:0;padding:8px;font-size:13px}.topbar{grid-template-columns:auto auto auto;justify-content:space-between}}
 @media(max-width:380px){.hk{padding:0 5px}.logo{font-size:14px}}
 @media(max-width:340px){.hk{padding:0 4px}.hk-v{font-size:13px}.hk-l{font-size:12px}.logo{font-size:12.5px}}
 @media(max-width:430px){.topbar #restart{display:none}.set-over{display:block}}
@@ -824,7 +824,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
         <div class="card-h">
           <div class="card-t">Market Feed</div>
           <div class="filter-row">
-            <select id="sec-f" onchange="applyFilter()"><option value="">All Sectors</option></select>
+            <select id="sec-f" aria-label="Sector" onchange="applyFilter()"><option value="">Choose a sector</option></select>
             <select id="srt-f" onchange="applyFilter()">
               <option value="default">Default Order</option>
               <option value="chg-d">Top Gainers</option>
@@ -3159,7 +3159,11 @@ function buildFeedRows(){
   }).join('');
   updateFeedData(); // draw the trend lines straight away
 }
-function applyFilter(){buildFeedRows();}
+function applyFilter(){
+  const f=document.getElementById('sec-f');
+  f.options[0].textContent=f.value?'Show all sectors':'Choose a sector'; // the way back, once a sector is picked
+  buildFeedRows();
+}
 
 // Twelve well-known companies from every sector. "Show all" adds the rest below them.
 const HMAP=['AAPL','MSFT','NVDA','GOOGL','AMZN','META','TSLA','WMT','JPM','LLY','XOM','BA'];
