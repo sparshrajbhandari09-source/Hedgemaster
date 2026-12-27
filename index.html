@@ -144,8 +144,10 @@ body{background:var(--bg);color:var(--light);font-family:var(--sans);font-size:1
   display:flex;align-items:center;justify-content:space-between;padding:0 20px;
 }
 .logo{font-family:var(--serif);font-size:18px;color:#fff}
-.header-kpis{display:flex}
-.hk{padding:0 14px;border-left:1px solid var(--line);text-align:right}
+/* The three numbers sit in the middle of the bar whenever there is room, whatever is on either side */
+.topbar{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}.topbar .logo{grid-column:1}.top-btns{grid-column:3;justify-self:end}
+.header-kpis{display:flex;grid-column:2;grid-row:1}
+.hk{padding:0 14px;border-left:1px solid var(--line);text-align:center}
 .hk{color:#fff}.hk-l{font-size:12px}
 .hk-v{font-size:17px;font-weight:600;line-height:1.2}
 
@@ -542,7 +544,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
 @keyframes hop{40%{transform:translateY(-14px) scale(.98,1.03)}80%{transform:scale(1.04,.96)}}
 .bump{animation:bump .4s}
 @keyframes bump{40%{transform:scale(1.13)}}
-.hk-v{transform-origin:right center}
+.hk-v{transform-origin:center}
 .hq-car{animation:drive var(--t,16s) linear infinite}
 @keyframes drive{from{transform:translateX(-470px)}to{transform:translateX(900px)}}
 .hq-car.back{animation-name:driveBack}
@@ -618,7 +620,9 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
   #restart:not(.sure){font-size:0;padding:4px 8px}#restart:not(.sure)::before{content:'↺';font-size:18px;line-height:1.1}
   .topbar:has(.sure) .logo{display:none}
 }
+@media(max-width:480px){.topbar{grid-template-columns:auto auto auto;justify-content:space-between}}
 @media(max-width:380px){.hk{padding:0 5px}.logo{font-size:14px}}
+@media(max-width:340px){.hk{padding:0 4px}.hk-v{font-size:13px}.hk-l{font-size:12px}.logo{font-size:12.5px}}
 @media(max-width:430px){.topbar #restart{display:none}.set-over{display:block}}
 @media(max-width:860px){#news-pop{right:12px}#dec-pop{left:12px;bottom:calc(var(--navH) + 10px)}}
 @media(max-width:640px){.obj-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.obj-card{aspect-ratio:auto;min-height:calc(50vw - 17px);padding:10px 8px}.obj-ico{font-size:34px}.obj-nm{font-size:15px}.obj-d{font-size:13px}.claim-h .btn{white-space:nowrap}}
