@@ -242,14 +242,14 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .btn-b,.btn-s{box-shadow:0 1px 3px rgba(40,40,30,.28)}
 .btn-s{background:#D0312A;color:#fff}
 .btn-sh{background:var(--goldDim);color:var(--gold2);border-color:rgba(148,102,26,.3)}
-.hmap-all{display:block;margin:10px auto 0;padding:7px 18px;border:1px solid var(--line2);border-radius:18px;background:none;color:var(--light);font-size:13px;font-weight:600;cursor:pointer}.hmap-all:hover{background:var(--bg3)}
+.hmap-all{padding:7px 18px;border:1px solid var(--line2);border-radius:18px;background:none;color:var(--light);font-size:13px;font-weight:600;cursor:pointer}.hmap-all:hover{background:var(--bg3)}
 .hmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .hcell{padding:11px 8px;border-radius:6px;text-align:center;cursor:pointer;transition:filter .15s}
 .hcell:hover{filter:brightness(.93)}
 .hc-n{overflow:hidden;font-size:12.5px;white-space:nowrap;text-overflow:ellipsis;color:var(--light)}.hc-s{font-size:14px;font-weight:600;color:var(--white)}
 .hc-v{font-size:12.5px;color:var(--light)}
 .hcell.deep div{color:#fff}
-.hmap-foot{margin-top:10px;text-align:center;font-size:12px;color:var(--mist)}
+.hmap-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--mist)}
 
 /* ═══ MY FUND ═══ */
 .pos-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -808,8 +808,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
         <div class="card-h"><div class="card-t">Heat Map</div><div class="card-s">Green is up, red is down</div></div>
         <div class="card-b" style="padding:14px">
           <div class="hmap" id="hmap"></div>
-          <div class="hmap-foot">Click to buy</div>
-          <button class="hmap-all" id="hmap-all" aria-expanded="false" aria-controls="hmap" onclick="toggleHmap()"></button>
+          <div class="hmap-foot"><span>Click to buy</span><button class="hmap-all" id="hmap-all" aria-expanded="false" aria-controls="hmap" onclick="toggleHmap()"></button></div>
         </div>
       </div>
 
