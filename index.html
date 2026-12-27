@@ -604,9 +604,10 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
   .art{padding:14px}.art-h{font-size:18px}.art-f{flex-wrap:wrap}.art-st{flex:1 0 100%}.art-f .btn{flex:1}
   .board{padding:14px 10px 10px}.board-h{padding:0 6px}.rk{gap:10px;padding:8px}
   .pos-item{flex-wrap:wrap}.pos-bar-bg{display:none}.pos-pnl{flex:1}
-  #tut-screen{padding:18px;overflow-y:auto}
-  .tut-wrap{grid-template-columns:minmax(0,1fr);gap:14px}
-  .marcus-big{width:150px;height:188px;margin:0 auto}.tut-h{font-size:24px;margin-bottom:10px}.tut-name{display:none}.tut-cards{margin-bottom:16px}
+  #tut-screen{align-items:flex-start;padding:clamp(18px,8vh,62px) 18px 18px;overflow-y:auto}
+  /* The text starts at the top left, with Marcus beside it at the top right */
+  .tut-wrap{display:block}.tut-char{float:right;margin:0 0 12px 14px}.tut-card:first-child{display:flow-root}.tut-card:nth-child(2){clear:right}
+  .marcus-big{width:min(152px,41vw);height:auto;aspect-ratio:4/5}.tut-h em{text-wrap:balance}.tut-h{font-size:24px;margin-bottom:10px}.tut-name{display:none}.tut-cards{margin-bottom:16px}
   #tour-box .marcus-svg{width:76px;height:95px}
   #marcus{right:4px}#marcus .marcus-svg{width:92px;height:115px}.mb{width:min(270px,calc(100vw - 116px))}
 }
