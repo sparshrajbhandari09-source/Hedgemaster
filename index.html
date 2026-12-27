@@ -242,9 +242,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .btn-b,.btn-s{box-shadow:0 1px 3px rgba(40,40,30,.28)}
 .btn-s{background:#D0312A;color:#fff}
 .btn-sh{background:var(--goldDim);color:var(--gold2);border-color:rgba(148,102,26,.3)}
-.hmap-top{display:flex;align-items:center;gap:10px;width:100%;padding:13px 16px;border:none;border-radius:18px;background:none;color:var(--white);text-align:left;cursor:pointer}
-.hmap-top .card-s{margin-left:auto}.hmap-top svg{width:20px;height:20px;fill:none;stroke:var(--mist);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-.hmap-top[aria-expanded=true] svg{transform:rotate(180deg)}#hmap-box{padding:0 14px 14px}
+.hmap-all{display:block;margin:10px auto 0;padding:7px 18px;border:1px solid var(--line2);border-radius:18px;background:none;color:var(--light);font-size:13px;font-weight:600;cursor:pointer}.hmap-all:hover{background:var(--bg3)}
 .hmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .hcell{padding:11px 8px;border-radius:6px;text-align:center;cursor:pointer;transition:filter .15s}
 .hcell:hover{filter:brightness(.93)}
@@ -807,10 +805,11 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
 
       <!-- HEAT MAP -->
       <div class="card mb11">
-        <button class="hmap-top" id="hmap-top" aria-expanded="false" aria-controls="hmap-box" onclick="toggleHmap()"><span class="card-t">Heat Map</span><span class="card-s" id="hmap-s">Show</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="card-b" id="hmap-box" hidden>
+        <div class="card-h"><div class="card-t">Heat Map</div><div class="card-s">Green is up, red is down</div></div>
+        <div class="card-b" style="padding:14px">
           <div class="hmap" id="hmap"></div>
           <div class="hmap-foot">Click to buy</div>
+          <button class="hmap-all" id="hmap-all" aria-expanded="false" aria-controls="hmap" onclick="toggleHmap()"></button>
         </div>
       </div>
 
@@ -1975,7 +1974,7 @@ const OBJS=[
 
 // Achievements already show a notification, so Marcus only speaks when there is something new to learn
 const MARCUS_TIPS={
-  firstBuy:"Good start. <b>Today</b> shows how far each price has moved. Open the <b>Heat Map</b> for a quick look at 12 of the biggest companies.",
+  firstBuy:"Good start. <b>Today</b> shows how far each price has moved. The <b>Heat Map</b> gives you a quick look at the biggest companies.",
   firstSell:"You closed a position — that's how gains get locked in. Check your Win Rate in My Fund to see how you're doing.",
   t25:"25 trades! You're no amateur anymore. Check your allocation in My Fund to make sure one bad day can't hurt you.",
 };
@@ -2791,7 +2790,7 @@ const NEWS_OPEN=5,NEWS_MOVE=6,EVENT_TIME=15,WARN_TIME=5,NEWS_MISS=.6;
 const EVENTS={
   crash:{ico:'📉',cls:'bad',name:'Market crash',title:'Prices are falling fast',sub:'Sell, short, or buy cheap before the bounce.',warn:'a market crash',drift:-.012},
   boom:{ico:'🚀',cls:'good',name:'Market boom',title:'Prices are climbing everywhere',sub:'Buy in while it lasts.',warn:'a market boom',drift:.008},
-  wild:{ico:'🎢',cls:'live',name:'Wild day',title:'{x} stocks are going wild',sub:'Half are soaring and half are sinking. Find them in the Market Feed.',warn:'a wild day for {x} stocks',drift:0},
+  wild:{ico:'🎢',cls:'live',name:'Wild day',title:'{x} stocks are going wild',sub:'Half are soaring and half are sinking. Find them on the heat map or in the Market Feed.',warn:'a wild day for {x} stocks',drift:0},
   bounce:{ico:'🌤️',cls:'good',name:'The bounce',title:'Prices are recovering',sub:'The worst is over.',drift:.007},
 };
 const WILD_SECTORS=['Technology','Healthcare','Finance','Consumer'],WILD_MOVE=.015;
@@ -3156,18 +3155,14 @@ function buildFeedRows(){
 }
 function applyFilter(){buildFeedRows();}
 
-// Twelve well-known companies from every sector. It stays closed until the player opens it.
+// Twelve well-known companies from every sector. "Show all" adds the rest below them.
 const HMAP=['AAPL','MSFT','NVDA','GOOGL','AMZN','META','TSLA','WMT','JPM','LLY','XOM','BA'];
-function toggleHmap(){
-  const box=document.getElementById('hmap-box');
-  box.hidden=!box.hidden;
-  document.getElementById('hmap-top').setAttribute('aria-expanded',!box.hidden);
-  document.getElementById('hmap-s').textContent=box.hidden?'Show':'Green is up, red is down';
-  renderHmap();
-}
+let hmapAll=false;
+function toggleHmap(){hmapAll=!hmapAll;renderHmap();}
 function renderHmap(){
-  if(document.getElementById('hmap-box').hidden)return;
-  document.getElementById('hmap').innerHTML=HMAP.map(y=>mkt.find(s=>s.s===y)).map(s=>{
+  const all=document.getElementById('hmap-all'),shown=hmapAll?[...HMAP,...mkt.map(s=>s.s).filter(y=>!HMAP.includes(y))]:HMAP;
+  all.textContent=hmapAll?'Show fewer':`Show all ${mkt.length}`;all.setAttribute('aria-expanded',hmapAll);
+  document.getElementById('hmap').innerHTML=shown.map(y=>mkt.find(s=>s.s===y)).map(s=>{
     const i=Math.min(Math.abs(s.chg)/15,1),to=s.chg>=0?[70,126,86]:[178,84,62];
     const bg='rgb('+(isDark()?[66,64,55]:[233,231,218]).map((c,k)=>Math.round(c+(to[k]-c)*(.12+i*.88))).join()+')';
     return`<div class="hcell${i>.72?' deep':''}" style="background:${bg}" onclick="openTrade('${s.s}','buy')" title="${s.n}"><div class="hc-s">${s.s}</div><div class="hc-n">${s.n}</div><div class="hc-v">${s.chg>=0?'+':''}${s.chg}%</div></div>`;
