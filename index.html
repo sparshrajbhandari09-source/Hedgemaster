@@ -289,7 +289,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .news-r{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:7px}.news-r .btn{padding-top:7px;padding-bottom:7px}
 .news-r .more:only-child{align-self:flex-start;margin-bottom:auto}.news-r:has(.more:only-child){align-self:stretch;padding-top:12px}
 .more{padding:3px 11px 4px;border:1px solid var(--line2);border-radius:14px;background:none;color:var(--light);font-family:var(--sans);font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}.more:hover{background:var(--bg3)}
-.art-b .more{margin-left:4px;padding:1px 10px 2px;vertical-align:1px}
+.art-f .more{margin-left:auto;padding:6px 14px 7px;border-radius:17px}
 #reader .modal{position:relative;max-width:560px;padding:24px 26px 18px;max-height:calc(100dvh - 24px);overflow-y:auto}#reader .art-top{padding-right:34px}
 .rd-h{margin:0 0 10px;font-family:var(--serif);font-size:25px;font-weight:500;line-height:1.22;color:var(--white)}
 #reader p{margin:0 0 13px;font-size:16px;line-height:1.55;color:var(--light)}#reader .rd-lead{font-weight:600;color:var(--white)}
@@ -332,7 +332,7 @@ html.dark #dec-pop,html.dark #dec-bar{background:#263B2B;border-color:#4E7A5E}ht
 #news-pop .news-i{flex:0 0 42px;height:42px;font-size:22px;border-radius:13px;background:#F6D48A}#news-pop .news-l{color:#805205}#news-pop .news-t{font-size:17px}
 #news-pop .news-b,#news-pop .news-l,#news-pop .news-t,#news-pop .news-s{display:block}
 #news-pop .news-a{margin-top:11px}#news-pop .news-a .btn{flex:1}
-#news-pop.bad{border-color:#C4553D}#news-pop.good{border-color:#4E9A66}#news-pop.bad .news-l{color:#9A3420}#news-pop.good .news-l{color:#1F6A3A}#news-pop>.more{display:block;margin:9px auto 0}
+#news-pop.bad{border-color:#C4553D}#news-pop.good{border-color:#4E9A66}#news-pop.bad .news-l{color:#9A3420}#news-pop.good .news-l{color:#1F6A3A}#news-pop>.more{display:block;margin:9px 0 0 auto}
 html.dark #news-pop .news-l{color:#F0C978}html.dark #news-pop.bad .news-l{color:#F5AF9B}html.dark #news-pop.good .news-l{color:#9BD8AC}
 .quick{display:flex;gap:8px;margin-top:8px}.quick button{flex:1;padding:7px;border:1px solid var(--line2);border-radius:9px;background:var(--bg3);color:var(--light);font-weight:600;font-size:13px;cursor:pointer}
 .modal-bg.demo .quick{display:none}
@@ -644,7 +644,7 @@ html.dark #news-pop .news-l{color:#F0C978}html.dark #news-pop.bad .news-l{color:
   .news-a{width:100%}.news-a .btn{flex:1}
   .news{height:164px}.news-r{display:contents}.news-r .more,.news-r .more:only-child{position:absolute;top:8px;right:10px;margin:0;padding:1px 9px 2px;font-size:12.5px}.news-l{padding-right:84px}.news-t{font-size:16.5px}.news-a .btn{padding-top:9px;padding-bottom:9px}
 }
-@media(max-width:380px){.news-k{display:none}.news-t{font-size:15.5px;line-height:1.2}.mfeed-th,.mfeed-td{padding:8px 4px}.mfeed-th:first-child,.mfeed-td:first-child{padding-left:10px}.mfeed-th:last-child,.mfeed-td:last-child{padding-right:8px}.mfeed-td{overflow-wrap:break-word}.mf-acts .btn{min-width:49px;padding:8px 2px}.header-kpis{gap:3px}.hk{padding:4px 5px 5px;border-radius:9px}.logo{font-size:14px}}
+@media(max-width:380px){.news-k{display:none}.news-t{font-size:15px;line-height:1.2}.mfeed-th,.mfeed-td{padding:8px 4px}.mfeed-th:first-child,.mfeed-td:first-child{padding-left:10px}.mfeed-th:last-child,.mfeed-td:last-child{padding-right:8px}.mfeed-td{overflow-wrap:break-word}.mf-acts .btn{min-width:49px;padding:8px 2px}.header-kpis{gap:3px}.hk{padding:4px 5px 5px;border-radius:9px}.logo{font-size:14px}}
 @media(max-width:340px){.hk{padding:4px 4px 5px}.hk-v{font-size:13px}.hk-l{font-size:12px}.logo{font-size:12.5px}}
 @media(max-width:430px){.topbar #restart{display:none}.set-over{display:block}}
 @media(max-width:860px){#news-pop{right:12px}#dec-pop{left:12px;bottom:calc(var(--navH) + 10px)}}
@@ -3080,8 +3080,8 @@ function drawArticles(){
       :a.phase==='done'&&!pos?'':tradeButtons(a.t);
     el.className=`card art t${o.bars} ${state}${fresh?' fresh':''}`;
     el.innerHTML=`<div class="art-top"><span class="art-i" aria-hidden="true">${o.ico}</span><span class="art-o">${o.name}<small>${o.type}</small></span><span class="art-tr"><span class="art-dots" role="img" aria-label="Trust ${o.bars} of 5">${[1,2,3,4,5].map(k=>`<i${k<=o.bars?' class="f"':''}></i>`).join('')}</span>${o.trust}</span></div>
-      <div class="art-h">${a.h}</div><div class="art-b">${a.b}${LONG[a.raw]?' '+moreButton(i):''}</div>${lab?`<div class="art-lab">🧮 Your lab thinks this is ${a.lab?'true':'false'}.</div>`:''}
-      <div class="art-f"><span class="art-st">${text}</span>${a.phase==='done'?`<span class="art-next">${nextIn(a)}</span>`:''}${acts}</div>`;
+      <div class="art-h">${a.h}</div><div class="art-b">${a.b}</div>${lab?`<div class="art-lab">🧮 Your lab thinks this is ${a.lab?'true':'false'}.</div>`:''}
+      <div class="art-f"><span class="art-st">${text}</span>${a.phase==='done'?`<span class="art-next">${nextIn(a)}</span>`:''}${acts}${LONG[a.raw]?moreButton(i):''}</div>`;
   });
 }
 function seeSector(x){
