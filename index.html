@@ -445,7 +445,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
 /* ═══ OBJECTIVES ═══ */
 .obj-page-hd{margin-bottom:14px}
 .claim-h{display:flex;align-items:center;justify-content:space-between;min-height:40px}.claim-h .btn,.won .btn{font-size:14px;padding:9px 15px}
-.obj-sec-title .earned-all{background:transparent;border-color:var(--line2);color:var(--white);box-shadow:none;border-radius:18px;padding:7px 15px}
+.obj-sec-title .pile-all{background:transparent;border-color:var(--line2);color:var(--white);box-shadow:none;border-radius:18px;padding:7px 15px}
 .obj-card.won{border-color:#E0A52C;box-shadow:0 0 0 1px #E0A52C}.obj-card.won .btn{margin-top:4px}
 .nc-claim{margin-top:8px;font-size:14px;padding:8px 16px}
 .track.claim{border-color:#E0A52C;box-shadow:0 0 0 1px #E0A52C}
@@ -1993,7 +1993,7 @@ const OBJS=[
   {id:'dec10',cat:'firm',ico:'🧭',pts:150,name:'The Decider',desc:'Make 10 business decisions.',check:G=>(G.decided||0)>=10,prog:{max:10,fn:G=>G.decided||0},lv:3},
   {id:'dec25',cat:'firm',ico:'🦉',pts:250,name:'Wise Owner',desc:'Make 25 business decisions.',check:G=>(G.decided||0)>=25,prog:{max:25,fn:G=>G.decided||0},lv:5},
   {id:'risk3',cat:'firm',ico:'🎲',pts:200,name:'Fortune Favors You',desc:'Take 3 risky decisions that work.',check:G=>(G.riskWins||0)>=3,prog:{max:3,fn:G=>G.riskWins||0},lv:3},
-  {id:'size2',cat:'firm',ico:'🪜',pts:125,name:'Moving Up',desc:'Finish a business’s upgrades and move it up to the next size.',check:()=>FIRMS.some(f=>sizeAt(f.id)>=1),lv:3},
+  {id:'size2',cat:'firm',ico:'🪜',pts:125,name:'Bigger and Better',desc:'Finish a business’s upgrades and move it up to the next size.',check:()=>FIRMS.some(f=>sizeAt(f.id)>=1),lv:3},
   {id:'size3',cat:'firm',ico:'🥂',pts:250,name:'The High End',desc:'Take any business all the way to its biggest size.',check:()=>FIRMS.some(f=>sizeAt(f.id)>=2),lv:5},
   {id:'size3x3',cat:'firm',ico:'💫',pts:350,name:'Only the Best',desc:'Own 3 businesses at their biggest size.',check:()=>topSized()>=3,prog:{max:3,fn:()=>Math.min(3,topSized())},lv:7},
   {id:'biz_newsChannel',cat:'firm',ico:'📺',pts:250,name:'On Every Screen',desc:'Run your News Channel in ten languages.',check:()=>stepAt('newsChannel','lineB')>=4,prog:{max:4,fn:()=>stepAt('newsChannel','lineB')},lv:7},
@@ -2087,30 +2087,27 @@ function renderObjPage(){
   const cats={trade:'Trading',profit:'Profit Milestones',milestone:'Market Performance',firm:'Business Ownership',collection:'Properties'};
   const won=OBJS.filter(o=>G.claims[o.id]);
   let html=!won.length?'':`<div class="obj-sec-title claim-h">Ready to claim${won.length>1?`<button class="btn btn-b" onclick="claim(...Object.keys(G.claims))">Claim all · ${short$(claimTotal())}</button>`:''}</div><div class="obj-grid mb18">${won.map(o=>`<div class="obj-card won"><div class="obj-ico">${o.ico}</div><div class="obj-nm done-txt">${o.name}</div><div class="obj-d">${o.desc}</div><button class="btn btn-b" onclick="claim('${o.id}')">Claim ${short$(G.claims[o.id])}</button></div>`).join('')}</div>`;
-  // Everything already earned sits together at the top, newest first
-  const earned=[...G.objDone].reverse().map(id=>OBJS.find(o=>o.id===id)).filter(o=>o&&!G.claims[o.id]),open=G.showAllAch||G.showEarned;
-  if(earned.length)html+=`<div class="obj-sec-title claim-h">Completed${earned.length>4&&!G.showAllAch?`<button class="btn earned-all" aria-expanded="${!!open}" onclick="G.showEarned=!G.showEarned;renderObjPage()">${open?'Show fewer':'Show all '+earned.length}</button>`:''}</div><div class="obj-grid mb18">${(open?earned:earned.slice(0,4)).map(o=>`<div class="obj-card done"><div class="obj-ico">${o.ico}</div><div class="obj-nm done-txt">${o.name} <span style="color:var(--up)">✓</span></div><div class="obj-d">${o.desc}</div><div class="obj-done-pts">Completed</div></div>`).join('')}</div>`;
+  const at=o=>o.prog?Math.max(0,Math.min(o.prog.fn(G),o.prog.max)):0;
+  const todoCard=o=>{
+    const cur=at(o),lbl=o.prog&&(o.prog.fmt==='$'?`${cur?short$(cur):'$0'} / ${short$(o.prog.max)}`:`${cur} / ${o.prog.max}`);
+    return`<div class="obj-card"><div class="obj-ico grey">${o.ico}</div><div class="obj-nm">${o.name}</div><div class="obj-d">${o.desc}</div>${o.prog?`<div class="obj-pb"><div class="obj-pb-l">${lbl}</div><div class="obj-pb-bg"><div class="obj-pb-fg" style="width:${cur/o.prog.max*100}%"></div></div></div>`:''}<div class="obj-pts">Pays ${short$(reward(o))}</div></div>`;
+  };
+  const doneCard=o=>`<div class="obj-card done"><div class="obj-ico">${o.ico}</div><div class="obj-nm done-txt">${o.name} <span style="color:var(--up)">✓</span></div><div class="obj-d">${o.desc}</div><div class="obj-done-pts">Completed</div></div>`;
+  // Shows four, and a button for the rest
+  const pile=(title,flag,list,card)=>{
+    if(!list.length)return;
+    const open=G.showAllAch||G[flag];
+    html+=`<div class="obj-sec-title claim-h">${title}${list.length>4&&!G.showAllAch?`<button class="btn pile-all" aria-expanded="${!!open}" aria-label="${open?'Show fewer':'Show all '+list.length}: ${title}" onclick="G.${flag}=!G.${flag};renderObjPage()">${open?'Show fewer':'Show all '+list.length}</button>`:''}</div><div class="obj-grid mb18">${(open?list:list.slice(0,4)).map(card).join('')}</div>`;
+  };
+  // Everything already earned sits together at the top, newest first. Then everything under way, closest to done first. Neither comes again below.
+  const going=OBJS.filter(o=>!G.objDone.has(o.id)&&unlocked(o)&&at(o)>0).sort((a,b)=>at(b)/b.prog.max-at(a)/a.prog.max);
+  pile('Completed','showEarned',[...G.objDone].reverse().map(id=>OBJS.find(o=>o.id===id)).filter(o=>o&&!G.claims[o.id]),doneCard);
+  pile('In progress','showGoing',going,todoCard);
   Object.entries(cats).forEach(([key,label])=>{
-    const all=OBJS.filter(o=>o.cat===key),todo=all.filter(o=>!G.objDone.has(o.id));
-    const group=G.showAllAch?todo.filter(unlocked):todo.filter(unlocked).slice(0,4),hid=G.showAllAch?todo.length-group.length:0;
+    const all=OBJS.filter(o=>o.cat===key),todo=all.filter(o=>!G.objDone.has(o.id)),fresh=todo.filter(o=>unlocked(o)&&!going.includes(o));
+    const group=G.showAllAch?fresh:fresh.slice(0,4),hid=G.showAllAch?todo.filter(o=>!unlocked(o)).length:0;
     if(!group.length&&!hid||!G.showAllAch&&(key==='firm'&&!firmsOpen()||key==='collection'&&!collectionOpen()))return;
-    html+=`<div class="obj-sec-title">${label} <span>${all.length-todo.length} of ${all.length}</span></div><div class="obj-grid mb18">`;
-    group.forEach(o=>{
-      let pbHtml='';
-      if(o.prog){
-        const cur=Math.min(o.prog.fn(G),o.prog.max);
-        const pct=cur/o.prog.max*100;
-        const lbl=o.prog.fmt==='$'?`${cur?short$(cur):'$0'} / ${short$(o.prog.max)}`:`${cur} / ${o.prog.max}`;
-        pbHtml=`<div class="obj-pb"><div class="obj-pb-l">${lbl}</div><div class="obj-pb-bg"><div class="obj-pb-fg" style="width:${pct}%"></div></div></div>`;
-      }
-      html+=`<div class="obj-card">
-        <div class="obj-ico grey">${o.ico}</div>
-          <div class="obj-nm">${o.name}</div>
-          <div class="obj-d">${o.desc}</div>
-          ${pbHtml}
-          <div class="obj-pts">Pays ${short$(reward(o))}</div>
-      </div>`;
-    });
+    html+=`<div class="obj-sec-title">${label} <span>${all.length-todo.length} of ${all.length}</span></div><div class="obj-grid mb18">${group.map(todoCard).join('')}`;
     if(hid)html+=`<div class="obj-card"><div class="obj-ico grey">🔒</div><div class="obj-nm">${hid} more</div><div class="obj-d">You'll see ${hid===1?'it':'them'} as your fund grows.</div></div>`;
     html+='</div>';
   });
