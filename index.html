@@ -192,7 +192,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .art-st{flex:1;font-size:13.5px;font-weight:600;color:var(--mist)}
 .art.on .art-st{color:var(--gold2)}.art.right .art-st{color:var(--up)}.art.wrong .art-st{color:var(--dn)}
 .art.on{border-color:#E0A52C}.art.right{border-color:#7FB08E}.art.wrong{border-color:#D79A8A}
-.art-f .btn{font-size:15px;padding:9px 20px}
+.art-f .btn{font-size:15px;padding:9px 20px}.art-f .btn:not(.art-see){padding:9px 12px;min-width:84px}
 .art-next{color:var(--sky)}.art.right .art-h,.art.right .art-b,.art.wrong .art-h,.art.wrong .art-b{opacity:.65}
 .art-see{background:var(--pine);color:var(--onPine)}
 .art.fresh{animation:pageIn .5s ease}
@@ -238,6 +238,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .mf-price{color:var(--light)}
 .mf-chg.up{color:var(--up)}.mf-chg.dn{color:var(--dn)}
 .mf-acts{display:flex;gap:6px;justify-content:flex-end}
+/* Buy, Short, Sell and Close are all the same size, so nothing shifts when one takes another's place */
+.mf-acts .btn{min-width:60px;padding-left:6px;padding-right:6px;text-align:center}
 .btn{border:1px solid transparent;border-radius:6px;font-size:12.5px;font-weight:600;padding:5px 12px;cursor:pointer;white-space:nowrap;transition:filter .15s}
 .btn:hover{filter:brightness(.93)}
 .btn-b{background:#14843C;color:#fff}
@@ -279,7 +281,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .news-l{font-size:13px;font-weight:600;color:var(--mist)}
 .news-t{font-family:var(--serif);font-size:19px;line-height:1.25;color:var(--white)}
 .news-s{font-size:13.5px;color:var(--light)}
-.news-a{display:flex;gap:9px}.news-a .btn{font-size:15px;padding:9px 20px}
+.news-a{display:flex;gap:9px}.news-a .btn{font-size:15px;padding:9px 12px;min-width:84px}
 .news-bar{position:absolute;left:0;bottom:0;width:100%;height:5px;background:#E0A52C;transform-origin:left;transition:transform 4s linear}
 .news.live{border-color:#E0A52C;background:#FFF6DC}.news.live .news-i{background:#F6D48A}.news.live .news-l{color:#805205}
 .news.good{border-color:#7FB08E;background:#EDF6EC}.news.good .news-i{background:#C9E2D2}.news.good .news-l{color:#1F6A3A}
@@ -598,7 +600,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
   .firm-grid,.sectors{grid-template-columns:minmax(0,1fr)}.sectors{gap:11px}.sector{padding:14px}
   .mfeed-th,.mfeed-td{padding:8px 7px}
   .mfeed-th:nth-child(4),.mfeed-td:nth-child(4){display:none}
-  .mf-acts{gap:5px}.mf-acts .btn{padding:8px 9px}
+  .mf-acts{gap:5px}.mf-acts .btn{padding:8px 4px;min-width:51px}
   .hq-goal{position:relative;top:auto;left:auto;width:auto;padding:14px 16px 12px;background:var(--bg2);border-bottom:1px solid var(--line)}.hq-t{font-size:20px}.hq-scene{height:290px}
   .hq-tag{top:14px;right:auto;left:16px;width:44%;text-align:left}
   .news{flex-wrap:wrap;align-content:center;gap:8px 12px;height:158px;padding:0 14px}.news-i{flex-basis:42px;height:42px;font-size:22px;border-radius:13px}.news-b{flex:1 1 calc(100% - 60px)}.news-t{font-size:17px}
@@ -621,7 +623,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
   .topbar:has(.sure) .logo{display:none}
 }
 @media(max-width:480px){.card-h:has(.filter-row){flex-wrap:wrap}.filter-row{width:100%}.filter-row select{flex:1;min-width:0;padding:8px;font-size:13px}.topbar{grid-template-columns:auto auto auto;justify-content:space-between}}
-@media(max-width:380px){.hk{padding:0 5px}.logo{font-size:14px}}
+@media(max-width:380px){.mfeed-th,.mfeed-td{padding:8px 4px}.mfeed-th:first-child,.mfeed-td:first-child{padding-left:10px}.mfeed-th:last-child,.mfeed-td:last-child{padding-right:8px}.mfeed-td{overflow-wrap:break-word}.mf-acts .btn{min-width:49px;padding:8px 2px}.hk{padding:0 5px}.logo{font-size:14px}}
 @media(max-width:340px){.hk{padding:0 4px}.hk-v{font-size:13px}.hk-l{font-size:12px}.logo{font-size:12.5px}}
 @media(max-width:430px){.topbar #restart{display:none}.set-over{display:block}}
 @media(max-width:860px){#news-pop{right:12px}#dec-pop{left:12px;bottom:calc(var(--navH) + 10px)}}
