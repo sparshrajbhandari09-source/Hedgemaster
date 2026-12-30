@@ -147,7 +147,7 @@ body{background:var(--bg);color:var(--light);font-family:var(--sans);font-size:1
 /* The three numbers sit in the middle of the bar whenever there is room, whatever is on either side */
 .topbar{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}.topbar .logo{grid-column:1}.top-btns{grid-column:3;justify-self:end}
 .header-kpis{display:flex;grid-column:2;grid-row:1}
-.hk{padding:0 14px;border-left:1px solid var(--line);text-align:center}
+.hk{padding:0 14px;text-align:center}
 .hk{color:#fff}.hk-l{font-size:12px}
 .hk-v{font-size:17px;font-weight:600;line-height:1.2}
 
@@ -445,6 +445,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
 /* ═══ OBJECTIVES ═══ */
 .obj-page-hd{margin-bottom:14px}
 .claim-h{display:flex;align-items:center;justify-content:space-between;min-height:40px}.claim-h .btn,.won .btn{font-size:14px;padding:9px 15px}
+.obj-sec-title .earned-all{background:transparent;border-color:var(--line2);color:var(--white);box-shadow:none;border-radius:18px;padding:7px 15px}
 .obj-card.won{border-color:#E0A52C;box-shadow:0 0 0 1px #E0A52C}.obj-card.won .btn{margin-top:4px}
 .nc-claim{margin-top:8px;font-size:14px;padding:8px 16px}
 .track.claim{border-color:#E0A52C;box-shadow:0 0 0 1px #E0A52C}
@@ -456,6 +457,8 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
 .obj-st:first-child{border-left:none}
 .obj-st-v{font-family:var(--mono);font-size:19px}
 .obj-st-l{font-size:12.5px;color:var(--mist)}
+.obj-st.obj-st-n{justify-content:center}.obj-st-n .obj-st-v{color:var(--blue);font-size:17px;line-height:1.25;margin-top:3px;overflow-wrap:break-word}
+@media(max-width:480px){.obj-st-n .obj-st-v{font-size:14px}.obj-st{padding:12px 11px}}
 .obj-sec-title{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--white);margin-bottom:9px}
 .obj-sec-title span{margin-left:8px;font-family:var(--sans);font-size:13px;color:var(--mist)}
 .show-all{display:block;margin:4px auto 0;padding:9px 20px;background:none;border:1px solid var(--line2);border-radius:8px;color:var(--pine);font-size:14px;font-weight:600;cursor:pointer}
@@ -618,7 +621,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
   #marcus{right:4px}#marcus .marcus-svg{width:92px;height:115px}.mb{width:min(270px,calc(100vw - 116px))}
 }
 @media(max-width:480px){
-  .logo{font-size:15px}.hk{padding:0 7px}.hk:first-child{border-left:none}
+  .logo{font-size:15px}.hk{padding:0 7px}
   #restart:not(.sure){font-size:0;padding:4px 8px}#restart:not(.sure)::before{content:'↺';font-size:18px;line-height:1.1}
   .topbar:has(.sure) .logo{display:none}
 }
@@ -982,9 +985,9 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
         <p>Finish one, then claim its cash reward. Rewards get bigger as you level up. <span id="save-note">Your progress is saved in this browser.</span></p>
       </div>
       <div class="obj-summary mb18">
-        <div class="obj-st"><div class="obj-st-v"><span id="os-done" class="up">0</span> of <span id="os-total">35</span></div><div class="obj-st-l">Completed</div></div>
+        <div class="obj-st"><div class="obj-st-v" style="color:var(--up)"><span id="os-done">0</span> of <span id="os-total">35</span></div><div class="obj-st-l">Completed</div></div>
         <div class="obj-st"><div class="obj-st-v" id="os-pts" style="color:var(--up)">$0</div><div class="obj-st-l">Cash claimed</div></div>
-        <div class="obj-st"><div class="obj-st-v" id="os-next" style="color:var(--blue);font-size:13px">—</div><div class="obj-st-l">Up Next</div></div>
+        <div class="obj-st obj-st-n"><div class="obj-st-l">Up Next</div><div class="obj-st-v" id="os-next">—</div></div>
       </div>
       <div id="obj-page-content"></div>
     </div>
@@ -2076,34 +2079,36 @@ function updateObjSummary(){
   document.getElementById('os-pts').textContent=G.objCash?short$(G.objCash):'$0';
   const next=nextObj();
   const nEl=document.getElementById('os-next');
-  if(next){nEl.textContent=next.name;nEl.style.fontSize='13px';}
-  else{nEl.textContent=G.objDone.size===OBJS.length?'All done! 🎉':'Level up for more';nEl.style.fontSize='12px';}
+  if(next){nEl.textContent=next.name;}
+  else{nEl.textContent=G.objDone.size===OBJS.length?'All done! 🎉':'Level up for more';}
 }
 
 function renderObjPage(){
   const cats={trade:'Trading',profit:'Profit Milestones',milestone:'Market Performance',firm:'Business Ownership',collection:'Properties'};
   const won=OBJS.filter(o=>G.claims[o.id]);
   let html=!won.length?'':`<div class="obj-sec-title claim-h">Ready to claim${won.length>1?`<button class="btn btn-b" onclick="claim(...Object.keys(G.claims))">Claim all · ${short$(claimTotal())}</button>`:''}</div><div class="obj-grid mb18">${won.map(o=>`<div class="obj-card won"><div class="obj-ico">${o.ico}</div><div class="obj-nm done-txt">${o.name}</div><div class="obj-d">${o.desc}</div><button class="btn btn-b" onclick="claim('${o.id}')">Claim ${short$(G.claims[o.id])}</button></div>`).join('')}</div>`;
+  // Everything already earned sits together at the top, newest first
+  const earned=[...G.objDone].reverse().map(id=>OBJS.find(o=>o.id===id)).filter(o=>o&&!G.claims[o.id]),open=G.showAllAch||G.showEarned;
+  if(earned.length)html+=`<div class="obj-sec-title claim-h">Completed${earned.length>4&&!G.showAllAch?`<button class="btn earned-all" aria-expanded="${!!open}" onclick="G.showEarned=!G.showEarned;renderObjPage()">${open?'Show fewer':'Show all '+earned.length}</button>`:''}</div><div class="obj-grid mb18">${(open?earned:earned.slice(0,4)).map(o=>`<div class="obj-card done"><div class="obj-ico">${o.ico}</div><div class="obj-nm done-txt">${o.name} <span style="color:var(--up)">✓</span></div><div class="obj-d">${o.desc}</div><div class="obj-done-pts">Completed</div></div>`).join('')}</div>`;
   Object.entries(cats).forEach(([key,label])=>{
     const all=OBJS.filter(o=>o.cat===key),todo=all.filter(o=>!G.objDone.has(o.id));
-    const group=G.showAllAch?all.filter(o=>unlocked(o)||G.objDone.has(o.id)):todo.filter(unlocked).slice(0,4),hid=G.showAllAch?all.length-group.length:0;
+    const group=G.showAllAch?todo.filter(unlocked):todo.filter(unlocked).slice(0,4),hid=G.showAllAch?todo.length-group.length:0;
     if(!group.length&&!hid||!G.showAllAch&&(key==='firm'&&!firmsOpen()||key==='collection'&&!collectionOpen()))return;
     html+=`<div class="obj-sec-title">${label} <span>${all.length-todo.length} of ${all.length}</span></div><div class="obj-grid mb18">`;
     group.forEach(o=>{
-      const done=G.objDone.has(o.id);
       let pbHtml='';
-      if(o.prog&&!done){
+      if(o.prog){
         const cur=Math.min(o.prog.fn(G),o.prog.max);
         const pct=cur/o.prog.max*100;
         const lbl=o.prog.fmt==='$'?`${cur?short$(cur):'$0'} / ${short$(o.prog.max)}`:`${cur} / ${o.prog.max}`;
         pbHtml=`<div class="obj-pb"><div class="obj-pb-l">${lbl}</div><div class="obj-pb-bg"><div class="obj-pb-fg" style="width:${pct}%"></div></div></div>`;
       }
-      html+=`<div class="obj-card${done?' done':''}">
-        <div class="obj-ico${done?'':' grey'}">${o.ico}</div>
-          <div class="obj-nm${done?' done-txt':''}">${o.name}${done?' <span style="color:var(--up)">✓</span>':''}</div>
+      html+=`<div class="obj-card">
+        <div class="obj-ico grey">${o.ico}</div>
+          <div class="obj-nm">${o.name}</div>
           <div class="obj-d">${o.desc}</div>
           ${pbHtml}
-          <div class="${done?'obj-done-pts':'obj-pts'}">${done?'Completed':'Pays '+short$(reward(o))}</div>
+          <div class="obj-pts">Pays ${short$(reward(o))}</div>
       </div>`;
     });
     if(hid)html+=`<div class="obj-card"><div class="obj-ico grey">🔒</div><div class="obj-nm">${hid} more</div><div class="obj-d">You'll see ${hid===1?'it':'them'} as your fund grows.</div></div>`;
