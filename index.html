@@ -147,8 +147,13 @@ body{background:var(--bg);color:var(--light);font-family:var(--sans);font-size:1
 /* The three numbers sit in the middle of the bar whenever there is room, whatever is on either side */
 .topbar{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}.topbar .logo{grid-column:1}.top-btns{grid-column:3;justify-self:end}
 .header-kpis{display:flex;grid-column:2;grid-row:1}
-.hk{padding:0 14px;text-align:center}
-.hk{color:#fff}.hk-l{font-size:12px}
+.hk{text-align:center}
+.hk-l{font-size:12px}
+/* A box of its own for each number, with text in a darker shade of the box */
+.header-kpis{gap:8px}
+.hk{border-radius:11px;padding:5px 14px 6px;line-height:1.25;background:var(--kb);color:var(--kt)}
+.hk-lv{--kb:#CFE4F2;--kt:#1D4B6B}.hk-fv{--kb:#D2EBCB;--kt:#1C5A31}.hk-ca{--kb:#F8E4B0;--kt:#6B4708}
+html.dark .hk-lv{--kb:#24465C;--kt:#BFE0F5}html.dark .hk-fv{--kb:#2B5F3B;--kt:#C9F0C4}html.dark .hk-ca{--kb:#5E4A1E;--kt:#FBE3A6}
 .hk-v{font-size:17px;font-weight:600;line-height:1.2}
 
 /* ═══ SHARED ═══ */
@@ -593,7 +598,7 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
   .hc-n{display:none}
   .m-top{flex-direction:column;align-items:stretch;gap:10px}.track{flex:none}
   .topbar{padding:0 12px;gap:6px}.restart{padding:5px 7px;font-size:12.5px}
-  .hk{padding:0 8px}.hk-v{font-size:14px}.hk-l{font-size:12.5px}
+  .header-kpis{gap:5px}.hk{padding:4px 9px 5px}.hk-v{font-size:14px}.hk-l{font-size:12.5px}
   .nav{padding:0 4px env(safe-area-inset-bottom,0);gap:0}.ntab{flex:1 1 auto;width:auto;min-width:0;font-size:12.5px;letter-spacing:-.02em}.main{padding:12px 12px 28px}
   .g2{grid-template-columns:minmax(0,1fr)}
   .as-grid{grid-template-columns:minmax(0,1fr)}.as-card>img{height:205px;aspect-ratio:auto}.credits ul{columns:1}
@@ -621,13 +626,13 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
   #marcus{right:4px}#marcus .marcus-svg{width:92px;height:115px}.mb{width:min(270px,calc(100vw - 116px))}
 }
 @media(max-width:480px){
-  .logo{font-size:15px}.hk{padding:0 7px}
+  .logo{font-size:15px}.hk{padding:4px 7px 5px}
   #restart:not(.sure){font-size:0;padding:4px 8px}#restart:not(.sure)::before{content:'↺';font-size:18px;line-height:1.1}
   .topbar:has(.sure) .logo{display:none}
 }
 @media(max-width:480px){.card-h:has(.filter-row){flex-wrap:wrap}.filter-row{width:100%}.filter-row select{flex:1;min-width:0;padding:8px;font-size:13px}.topbar{grid-template-columns:auto auto auto;justify-content:space-between}}
-@media(max-width:380px){.mfeed-th,.mfeed-td{padding:8px 4px}.mfeed-th:first-child,.mfeed-td:first-child{padding-left:10px}.mfeed-th:last-child,.mfeed-td:last-child{padding-right:8px}.mfeed-td{overflow-wrap:break-word}.mf-acts .btn{min-width:49px;padding:8px 2px}.hk{padding:0 5px}.logo{font-size:14px}}
-@media(max-width:340px){.hk{padding:0 4px}.hk-v{font-size:13px}.hk-l{font-size:12px}.logo{font-size:12.5px}}
+@media(max-width:380px){.mfeed-th,.mfeed-td{padding:8px 4px}.mfeed-th:first-child,.mfeed-td:first-child{padding-left:10px}.mfeed-th:last-child,.mfeed-td:last-child{padding-right:8px}.mfeed-td{overflow-wrap:break-word}.mf-acts .btn{min-width:49px;padding:8px 2px}.header-kpis{gap:3px}.hk{padding:4px 5px 5px;border-radius:9px}.logo{font-size:14px}}
+@media(max-width:340px){.hk{padding:4px 4px 5px}.hk-v{font-size:13px}.hk-l{font-size:12px}.logo{font-size:12.5px}}
 @media(max-width:430px){.topbar #restart{display:none}.set-over{display:block}}
 @media(max-width:860px){#news-pop{right:12px}#dec-pop{left:12px;bottom:calc(var(--navH) + 10px)}}
 @media(max-width:640px){.obj-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.obj-card{aspect-ratio:auto;min-height:calc(50vw - 17px);padding:10px 8px}.obj-ico{font-size:34px}.obj-nm{font-size:15px}.obj-d{font-size:13px}.claim-h .btn{white-space:nowrap}}
@@ -788,9 +793,9 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
   <header class="topbar">
     <div class="logo">HedgeMaster</div>
     <div class="header-kpis">
-      <div class="hk"><div class="hk-l">Level</div><div class="hk-v" id="h-level">1</div></div>
-      <div class="hk"><div class="hk-l">Fund Value</div><div class="hk-v" id="h-nav">$1,000,000</div></div>
-      <div class="hk"><div class="hk-l">Cash</div><div class="hk-v" id="h-cash">$1,000,000</div></div>
+      <div class="hk hk-lv"><div class="hk-l">Level</div><div class="hk-v" id="h-level">1</div></div>
+      <div class="hk hk-fv"><div class="hk-l">Fund Value</div><div class="hk-v" id="h-nav">$1,000,000</div></div>
+      <div class="hk hk-ca"><div class="hk-l">Cash</div><div class="hk-v" id="h-cash">$1,000,000</div></div>
     </div>
     <div class="top-btns">
       <button class="restart" id="restart" title="Start over" onclick="startOver(this)">Start over</button>
