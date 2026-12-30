@@ -152,8 +152,8 @@ body{background:var(--bg);color:var(--light);font-family:var(--sans);font-size:1
 /* A box of its own for each number, with text in a darker shade of the box */
 .header-kpis{gap:8px}
 .hk{border-radius:11px;padding:5px 14px 6px;line-height:1.25;background:var(--kb);color:var(--kt)}
-.hk-lv{--kb:#CFE4F2;--kt:#1D4B6B}.hk-fv{--kb:#D2EBCB;--kt:#1C5A31}.hk-ca{--kb:#F8E4B0;--kt:#6B4708}
-html.dark .hk-lv{--kb:#24465C;--kt:#BFE0F5}html.dark .hk-fv{--kb:#2B5F3B;--kt:#C9F0C4}html.dark .hk-ca{--kb:#5E4A1E;--kt:#FBE3A6}
+.hk-lv{--kb:#CFE4F2;--kt:#1D4B6B}.hk-cash{--kb:#D2EBCB;--kt:#1C5A31}.hk-fund{--kb:#F8E4B0;--kt:#6B4708}
+html.dark .hk-lv{--kb:#24465C;--kt:#BFE0F5}html.dark .hk-cash{--kb:#2B5F3B;--kt:#C9F0C4}html.dark .hk-fund{--kb:#5E4A1E;--kt:#FBE3A6}
 .hk-v{font-size:17px;font-weight:600;line-height:1.2}
 
 /* ═══ SHARED ═══ */
@@ -794,8 +794,8 @@ html.dark #news-pop{background:#41371D}html.dark #news-pop .news-l{color:#F0C978
     <div class="logo">HedgeMaster</div>
     <div class="header-kpis">
       <div class="hk hk-lv"><div class="hk-l">Level</div><div class="hk-v" id="h-level">1</div></div>
-      <div class="hk hk-fv"><div class="hk-l">Fund Value</div><div class="hk-v" id="h-nav">$1,000,000</div></div>
-      <div class="hk hk-ca"><div class="hk-l">Cash</div><div class="hk-v" id="h-cash">$1,000,000</div></div>
+      <div class="hk hk-fund"><div class="hk-l">Fund Value</div><div class="hk-v" id="h-nav">$1,000,000</div></div>
+      <div class="hk hk-cash"><div class="hk-l">Cash</div><div class="hk-v" id="h-cash">$1,000,000</div></div>
     </div>
     <div class="top-btns">
       <button class="restart" id="restart" title="Start over" onclick="startOver(this)">Start over</button>
